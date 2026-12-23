@@ -78,3 +78,40 @@ formulaire.addEventListener('submit', (e) => {
     + `&body=${encodeURIComponent(`${message}\n\nMe répondre à : ${expediteur}`)}`;
   etat.textContent = 'Votre messagerie s’ouvre : il reste à envoyer le message depuis celle-ci.';
 });
+
+// Mouvement : les éléments s'animent quand ils entrent à l'écran,
+// et l'avion parcourt le trajet de la carte.
+const animes = document.querySelectorAll('.embarquement, .visa, .tampon, .polaroid');
+document.querySelectorAll('.visa').forEach((el, i) => el.style.setProperty('--attente', `${(i % 2) * 0.12}s`));
+document.querySelectorAll('.tampon').forEach((el, i) => el.style.setProperty('--attente', `${(i % 3) * 0.18}s`));
+const arrivee = new IntersectionObserver((entrees) => {
+  entrees.forEach((entree) => {
+    if (!entree.isIntersecting) return;
+    entree.target.classList.add('visible');
+    arrivee.unobserve(entree.target);
+  });
+}, { threshold: 0.15 });
+animes.forEach((el) => arrivee.observe(el));
+
+// Les vagues hors de l'écran sont mises en pause
+const houle = new IntersectionObserver((entrees) => {
+  entrees.forEach((entree) => entree.target.classList.toggle('visible', entree.isIntersecting));
+});
+document.querySelectorAll('.vagues').forEach((el) => houle.observe(el));
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const creer = (nom, attributs) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', nom);
+    Object.entries(attributs).forEach(([cle, valeur]) => el.setAttribute(cle, valeur));
+    return el;
+  };
+  document.querySelectorAll('.fond').forEach((carte) => {
+    const avion = carte.querySelector('.avion');
+    const trajet = carte.querySelector('.trajet:not(.suite)').getAttribute('d');
+    avion.setAttribute('transform', 'rotate(90)');
+    avion.append(
+      creer('animateMotion', { path: trajet, rotate: 'auto', dur: '9s', repeatCount: 'indefinite', calcMode: 'linear', keyPoints: '0;1;1', keyTimes: '0;0.85;1' }),
+      creer('animate', { attributeName: 'opacity', dur: '9s', repeatCount: 'indefinite', values: '0;1;1;0;0', keyTimes: '0;0.08;0.78;0.86;1' }),
+    );
+  });
+}

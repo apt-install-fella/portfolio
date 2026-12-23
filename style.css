@@ -26,7 +26,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--page); color: var(--encre); font: 400 17px/1.6 var(--texte); overflow-wrap: break-word; }
+body { margin: 0; overflow-x: clip; background: var(--page); color: var(--encre); font: 400 17px/1.6 var(--texte); overflow-wrap: break-word; }
 h1, h2, h3, p, dl, dd, ul, figure { margin: 0; padding: 0; }
 h1, h2, h3 { font-family: var(--titre); font-weight: 400; text-wrap: balance; }
 h1 { font-size: clamp(44px, 5.3vw, 76px); line-height: 1; letter-spacing: -.01em; }
@@ -65,24 +65,18 @@ section { padding: 96px var(--marge) calc(96px + var(--vagues)); }
 
 /* Vagues entre deux sections : quatre couches, de la couleur du dessus à celle du dessous */
 .vagues { position: relative; z-index: 1; display: block; width: 100%; height: var(--vagues); margin: calc(-1 * var(--vagues)) 0 -1px; overflow: hidden; pointer-events: none; }
-.vagues use { color: color-mix(in oklab, var(--de), var(--vers) var(--part)); --part: 25%; --decalage: 90px; }
-.vagues use:nth-child(2) { --part: 50%; --decalage: -70px; }
-.vagues use:nth-child(3) { --part: 75%; --decalage: 50px; }
-.vagues use:nth-child(4) { --part: 100%; --decalage: -30px; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .vagues { view-timeline: --passage block; }
-    .vagues use { animation: derive linear both; animation-timeline: --passage; }
-  }
-}
-@keyframes derive { from { transform: translateX(var(--decalage)); } to { transform: translateX(calc(-1 * var(--decalage))); } }
+.vagues use { color: color-mix(in oklab, var(--de), var(--vers) var(--part)); --part: 25%; --duree: 26s; }
+.vagues use:nth-child(2) { --part: 50%; --duree: 19s; animation-direction: reverse; }
+.vagues use:nth-child(3) { --part: 75%; --duree: 15s; }
+.vagues use:nth-child(4) { --part: 100%; --duree: 22s; animation-direction: reverse; }
 
 /* Passeport */
 .accueil { display: grid; align-items: center; min-height: min(800px, calc(100svh - 84px)); padding-block: 80px calc(40px + var(--vagues)); background: var(--papier) url("assets/vagues.svg") center / cover; overflow: hidden; }
 .passeport { position: relative; display: grid; grid-template-columns: minmax(0, 420fr) minmax(0, 820fr); align-items: center; gap: 28px; width: 100%; max-width: 1280px; margin-inline: auto; }
 .couverture { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: space-between; aspect-ratio: 420 / 596; padding: 12% 24px 8%; border: 0; border-radius: 6px 20px 20px 6px; background: var(--couverture); color: var(--dorure); transform: rotate(-4deg); box-shadow: 0 18px 40px rgb(40 12 20 / .3); }
 .couverture-titre { font: 400 clamp(40px, 4.4vw, 56px)/1.1 var(--titre); }
-.embleme { display: grid; place-items: center; width: 62%; aspect-ratio: 1; background: url("assets/rosace-or.svg") center / contain; font: 400 clamp(34px, 3.8vw, 52px)/1 var(--titre); }
+.embleme { position: relative; display: grid; place-items: center; width: 62%; aspect-ratio: 1; font: 400 clamp(34px, 3.8vw, 52px)/1 var(--titre); }
+.embleme::before { content: ""; position: absolute; inset: 0; background: url("assets/rosace-or.svg") center / contain; }
 .couverture-metier { max-width: 15em; }
 .puce { width: 52px; }
 .identite { position: relative; z-index: 1; border-radius: 14px; background: var(--page) url("assets/rosace-verte.svg") no-repeat right -200px top -60px / 520px; box-shadow: 0 18px 40px rgb(40 12 20 / .24); overflow: hidden; }
@@ -242,6 +236,32 @@ footer.mrz { padding: 36px 0 36px var(--marge); background: var(--cuir); color: 
   .bulle-stage { bottom: calc(49.6% + 50px); }
   .bulle-alternance { top: calc(21.3% + 66px); }
 }
+/* Mouvement : coupé si la personne a désactivé les animations sur son appareil */
+@media (prefers-reduced-motion: no-preference) {
+  .vagues use { animation: houle var(--duree) linear infinite; }
+  .vagues:not(.visible) use { animation-play-state: paused; }
+  .embleme::before { animation: tourne 60s linear infinite; }
+  .ferme .couverture { animation: flotte 5s ease-in-out infinite; }
+
+  /* Les éléments « arrivent » une seule fois, quand on les atteint */
+  .js .polaroid.visible { animation: balance 1.6s ease-out; }
+  .js :is(.embarquement, .visa, .tampon):not(.visible) { opacity: 0; }
+  .js .embarquement.visible { animation: embarque .8s cubic-bezier(.2, .8, .3, 1) both; }
+  .js .visa.visible { animation: pose .7s cubic-bezier(.2, .8, .3, 1) var(--attente, 0s) both; }
+  .js .tampon.visible { animation: tamponne .45s cubic-bezier(.3, 1.4, .6, 1) var(--attente, 0s) both; }
+
+  .bande svg, .visa-image img, .timbre { transition: transform .4s ease; }
+  .embarquement:hover .bande svg { transform: translateX(14px) rotate(90deg); }
+  .visa:hover .visa-image img { transform: scale(1.06); }
+  .timbre:hover { transform: rotate(4deg); }
+}
+@keyframes houle { to { transform: translateX(-1440px); } }
+@keyframes tourne { to { transform: rotate(1turn); } }
+@keyframes flotte { 50% { transform: translateY(-12px) rotate(-2.5deg); } }
+@keyframes balance { 0% { transform: rotate(5deg); } 35% { transform: rotate(-7deg); } 65% { transform: rotate(-1deg); } }
+@keyframes embarque { from { opacity: 0; transform: translateX(-80px); } }
+@keyframes pose { from { opacity: 0; transform: translateY(40px) rotate(2deg); } }
+@keyframes tamponne { from { opacity: 0; transform: rotate(var(--r)) scale(1.7); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
