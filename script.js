@@ -115,3 +115,27 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     );
   });
 }
+
+// Mode sombre : le choix est gardé dans le navigateur ; sans choix, on suit l'appareil
+const boutonTheme = document.querySelector('.nav-theme');
+const prefereSombre = matchMedia('(prefers-color-scheme: dark)');
+function nommerBouton() {
+  const sombre = document.documentElement.dataset.theme === 'sombre';
+  boutonTheme.setAttribute('aria-label', sombre ? 'Passer en mode clair' : 'Passer en mode sombre');
+}
+function appliquerTheme(theme) {
+  const changer = () => { document.documentElement.dataset.theme = theme; nommerBouton(); };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(changer);
+  else changer();
+}
+nommerBouton();
+boutonTheme.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'sombre' ? 'clair' : 'sombre';
+  try { localStorage.setItem('theme', theme); } catch { /* navigation privée */ }
+  appliquerTheme(theme);
+});
+prefereSombre.addEventListener('change', (e) => {
+  let choix = null;
+  try { choix = localStorage.getItem('theme'); } catch { /* navigation privée */ }
+  if (!choix) appliquerTheme(e.matches ? 'sombre' : 'clair');
+});

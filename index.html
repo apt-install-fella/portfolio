@@ -7,14 +7,23 @@
   <meta name="description" content="Portfolio de Fella Bennounas, développeuse d’applications informatiques.">
   <meta name="theme-color" content="#5A1424">
   <link rel="icon" href="assets/rosace-or.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <script>
+    // Avant l'affichage, pour éviter un flash : choix enregistré, sinon réglage de l'appareil
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      if (theme !== 'sombre' && theme !== 'clair') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
 
 <svg hidden xmlns="http://www.w3.org/2000/svg">
   <symbol id="avion" viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
-  <symbol id="repere" viewBox="0 0 32 42"><path fill="currentColor" d="M16 41S31 26 31 16A15 15 0 0 0 1 16c0 10 15 25 15 25z"/><circle cx="16" cy="16" r="6" fill="#F5F8F1"/></symbol>
+  <symbol id="repere" viewBox="0 0 32 42"><path fill="currentColor" d="M16 41S31 26 31 16A15 15 0 0 0 1 16c0 10 15 25 15 25z"/><circle cx="16" cy="16" r="6" style="fill:var(--page)"/></symbol>
   <defs><path id="vague1" fill="currentColor" d="M0 24.0L30 29.0L60 33.5L90 37.1L120 39.4L150 40.2L180 39.5L210 37.5L240 34.4L270 30.6L300 26.5L330 22.5L360 19.0L390 16.3L420 14.5L450 13.6L480 13.6L510 14.3L540 15.5L570 17.0L600 18.6L630 20.1L660 21.5L690 22.8L720 24.0L750 25.2L780 26.5L810 27.9L840 29.4L870 31.0L900 32.5L930 33.7L960 34.4L990 34.4L1020 33.5L1050 31.7L1080 29.0L1110 25.5L1140 21.5L1170 17.4L1200 13.6L1230 10.5L1260 8.5L1290 7.8L1320 8.6L1350 10.9L1380 14.5L1410 19.0L1440 24.0L1470 29.0L1500 33.5L1530 37.1L1560 39.4L1590 40.2L1620 39.5L1650 37.5L1680 34.4L1710 30.6L1740 26.5L1770 22.5L1800 19.0L1830 16.3L1860 14.5L1890 13.6L1920 13.6L1950 14.3L1980 15.5L2010 17.0L2040 18.6L2070 20.1L2100 21.5L2130 22.8L2160 24.0L2190 25.2L2220 26.5L2250 27.9L2280 29.4L2310 31.0L2340 32.5L2370 33.7L2400 34.4L2430 34.4L2460 33.5L2490 31.7L2520 29.0L2550 25.5L2580 21.5L2610 17.4L2640 13.6L2670 10.5L2700 8.5L2730 7.8L2760 8.6L2790 10.9L2820 14.5L2850 19.0L2880 24.0V175H0z"/><path id="vague2" fill="currentColor" d="M0 59.3L30 60.6L60 62.0L90 63.2L120 64.0L150 64.1L180 63.3L210 61.7L240 59.2L270 56.1L300 52.7L330 49.2L360 46.0L390 43.3L420 41.4L450 40.4L480 40.1L510 40.5L540 41.4L570 42.5L600 43.4L630 44.0L660 44.1L690 43.6L720 42.7L750 41.4L780 40.0L810 38.8L840 38.0L870 37.9L900 38.7L930 40.3L960 42.8L990 45.9L1020 49.3L1050 52.8L1080 56.0L1110 58.7L1140 60.6L1170 61.6L1200 61.9L1230 61.5L1260 60.6L1290 59.5L1320 58.6L1350 58.0L1380 57.9L1410 58.4L1440 59.3L1470 60.6L1500 62.0L1530 63.2L1560 64.0L1590 64.1L1620 63.3L1650 61.7L1680 59.2L1710 56.1L1740 52.7L1770 49.2L1800 46.0L1830 43.3L1860 41.4L1890 40.4L1920 40.1L1950 40.5L1980 41.4L2010 42.5L2040 43.4L2070 44.0L2100 44.1L2130 43.6L2160 42.7L2190 41.4L2220 40.0L2250 38.8L2280 38.0L2310 37.9L2340 38.7L2370 40.3L2400 42.8L2430 45.9L2460 49.3L2490 52.8L2520 56.0L2550 58.7L2580 60.6L2610 61.6L2640 61.9L2670 61.5L2700 60.6L2730 59.5L2760 58.6L2790 58.0L2820 57.9L2850 58.4L2880 59.3V175H0z"/><path id="vague3" fill="currentColor" d="M0 69.9L30 67.4L60 65.9L90 65.6L120 66.3L150 67.8L180 69.8L210 72.1L240 74.5L270 76.6L300 78.5L330 80.0L360 81.2L390 82.2L420 83.0L450 83.8L480 84.6L510 85.3L540 86.0L570 86.4L600 86.4L630 85.8L660 84.6L690 82.6L720 79.9L750 76.7L780 73.2L810 69.7L840 66.6L870 64.2L900 63.0L930 63.0L960 64.5L990 67.3L1020 71.2L1050 75.9L1080 80.9L1110 85.7L1140 89.9L1170 92.9L1200 94.6L1230 94.7L1260 93.2L1290 90.5L1320 86.7L1350 82.3L1380 77.7L1410 73.5L1440 69.9L1470 67.4L1500 65.9L1530 65.6L1560 66.3L1590 67.8L1620 69.8L1650 72.1L1680 74.5L1710 76.6L1740 78.5L1770 80.0L1800 81.2L1830 82.2L1860 83.0L1890 83.8L1920 84.6L1950 85.3L1980 86.0L2010 86.4L2040 86.4L2070 85.8L2100 84.6L2130 82.6L2160 79.9L2190 76.7L2220 73.2L2250 69.7L2280 66.6L2310 64.2L2340 63.0L2370 63.0L2400 64.5L2430 67.3L2460 71.2L2490 75.9L2520 80.9L2550 85.7L2580 89.9L2610 92.9L2640 94.6L2670 94.7L2700 93.2L2730 90.5L2760 86.7L2790 82.3L2820 77.7L2850 73.5L2880 69.9V175H0z"/><path id="vague4" fill="currentColor" d="M0 90.5L30 90.0L60 90.4L90 91.8L120 94.0L150 96.8L180 100.1L210 103.5L240 106.8L270 109.5L300 111.5L330 112.7L360 113.2L390 113.1L420 112.5L450 111.7L480 111.1L510 110.8L540 111.1L570 111.9L600 113.2L630 114.9L660 116.7L690 118.3L720 119.5L750 120.0L780 119.6L810 118.2L840 116.0L870 113.2L900 109.9L930 106.5L960 103.2L990 100.5L1020 98.5L1050 97.3L1080 96.8L1110 96.9L1140 97.5L1170 98.3L1200 98.9L1230 99.2L1260 98.9L1290 98.1L1320 96.8L1350 95.1L1380 93.3L1410 91.7L1440 90.5L1470 90.0L1500 90.4L1530 91.8L1560 94.0L1590 96.8L1620 100.1L1650 103.5L1680 106.8L1710 109.5L1740 111.5L1770 112.7L1800 113.2L1830 113.1L1860 112.5L1890 111.7L1920 111.1L1950 110.8L1980 111.1L2010 111.9L2040 113.2L2070 114.9L2100 116.7L2130 118.3L2160 119.5L2190 120.0L2220 119.6L2250 118.2L2280 116.0L2310 113.2L2340 109.9L2370 106.5L2400 103.2L2430 100.5L2460 98.5L2490 97.3L2520 96.8L2550 96.9L2580 97.5L2610 98.3L2640 98.9L2670 99.2L2700 98.9L2730 98.1L2760 96.8L2790 95.1L2820 93.3L2850 91.7L2880 90.5V175H0z"/></defs>
 </svg>
 
@@ -22,6 +31,10 @@
 
 <header class="nav">
   <a class="nav-nom" href="#accueil">Fella Bennounas</a>
+  <button class="nav-theme" type="button" aria-label="Changer de thème">
+    <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>
+    <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+  </button>
   <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <div class="nav-contenu" id="menu">
     <div class="nav-boutons">
@@ -79,7 +92,7 @@
     <div class="large carnet-grille">
       <figure class="polaroid">
         <!-- Pour ta photo : remplace le <svg> par <img src="assets/voyage.jpg" alt="Décris la photo"> -->
-        <svg viewBox="0 0 360 340" aria-hidden="true"><path fill="#B4C9BA" d="M0 0h360v340H0z"/><circle cx="262" cy="86" r="34" fill="#DDB970"/><path fill="#2B4C8C" d="M0 340v-90L96 140l84 92 52-50 128 120v38z"/></svg>
+        <svg viewBox="0 0 360 340" aria-hidden="true"><path class="ciel" d="M0 0h360v340H0z"/><circle class="astre" cx="262" cy="86" r="34"/><path class="montagnes" d="M0 340v-90L96 140l84 92 52-50 128 120v38z"/></svg>
         <figcaption>prochaine escale</figcaption>
       </figure>
 
@@ -94,7 +107,7 @@
             <path class="trajet" d="M110 285C120 180 230 170 350 150C470 130 560 110 600 200"/>
             <path class="trajet suite" d="M600 200C640 150 690 140 720 138"/>
             <use href="#avion" class="avion" x="-22" y="-22" width="44" height="44" transform="translate(505 134) rotate(95)"/>
-            <g transform="translate(512 344)"><circle r="22" fill="none" stroke="#1B2838" stroke-width="1.5"/><path fill="#A8323F" d="M0-30 6 0H-6z"/><path fill="#1B2838" d="M0 30 6 0H-6z"/></g>
+            <g transform="translate(512 344)"><circle r="22" fill="none" style="stroke:var(--encre)" stroke-width="1.5"/><path style="fill:var(--rouge)" d="M0-30 6 0H-6z"/><path style="fill:var(--encre)" d="M0 30 6 0H-6z"/></g>
           </svg>
           <svg class="fond fond-etroit" viewBox="0 0 360 460" aria-hidden="true">
             <path class="quadrillage" d="M90 0v460M180 0v460M270 0v460M0 92h360M0 184h360M0 276h360M0 368h360"/>
@@ -104,13 +117,13 @@
             <use href="#avion" class="avion" x="-20" y="-20" width="40" height="40" transform="translate(264 154) rotate(-45)"/>
           </svg>
 
-          <button class="etape" type="button" style="--x:15.3%;--y:73%;--mx:25%;--my:80.4%;--c:#1B2838" aria-expanded="false" aria-controls="bulle-but">
+          <button class="etape" type="button" style="--x:15.3%;--y:73%;--mx:25%;--my:80.4%;--c:var(--encre)" aria-expanded="false" aria-controls="bulle-but">
             <svg aria-hidden="true"><use href="#repere"/></svg><strong>BUT Informatique</strong><span>3 ans</span>
           </button>
-          <button class="etape" type="button" style="--x:48.6%;--y:38.5%;--mx:73.6%;--my:50.4%;--c:#2B4C8C" aria-expanded="false" aria-controls="bulle-stage">
+          <button class="etape" type="button" style="--x:48.6%;--y:38.5%;--mx:73.6%;--my:50.4%;--c:var(--bleu)" aria-expanded="false" aria-controls="bulle-stage">
             <svg aria-hidden="true"><use href="#repere"/></svg><strong>Stage en ESN</strong><span>3 mois</span>
           </button>
-          <button class="etape" type="button" style="--x:83.3%;--y:51.3%;--mx:29.2%;--my:21.3%;--c:#A8323F" aria-expanded="false" aria-controls="bulle-alternance">
+          <button class="etape" type="button" style="--x:83.3%;--y:51.3%;--mx:29.2%;--my:21.3%;--c:var(--rouge)" aria-expanded="false" aria-controls="bulle-alternance">
             <svg aria-hidden="true"><use href="#repere"/></svg><strong>Alternance</strong><span>en cours</span>
           </button>
 
@@ -142,7 +155,7 @@
       <h2>Mon parcours</h2>
       <p class="intro">Mes études et mes expériences, de la plus récente à la première.</p>
 
-      <article class="embarquement" style="--c:#A8323F">
+      <article class="embarquement" style="--c:var(--fond-rouge)">
         <div class="bande"><svg aria-hidden="true"><use href="#avion"/></svg></div>
         <div class="trajet-texte">
           <p class="type">Alternance, en cours</p>
@@ -152,7 +165,7 @@
         <dl class="talon"><div><dt>Durée</dt><dd class="duree">1 an</dd></div><div><dt>Lieu</dt><dd>Entreprise confidentielle</dd></div></dl>
       </article>
 
-      <article class="embarquement" style="--c:#2B4C8C">
+      <article class="embarquement" style="--c:var(--fond-bleu)">
         <div class="bande"><svg aria-hidden="true"><use href="#avion"/></svg></div>
         <div class="trajet-texte">
           <p class="type">Stage</p>
@@ -162,7 +175,7 @@
         <dl class="talon"><div><dt>Durée</dt><dd class="duree">3 mois</dd></div><div><dt>Lieu</dt><dd>ESN confidentielle</dd></div></dl>
       </article>
 
-      <article class="embarquement" style="--c:#1B2838">
+      <article class="embarquement" style="--c:var(--fond-encre)">
         <div class="bande"><svg aria-hidden="true"><use href="#avion"/></svg></div>
         <div class="trajet-texte">
           <p class="type">Formation</p>
@@ -285,7 +298,7 @@
       </div>
       <div class="postale-droite">
         <div class="affranchissement" aria-hidden="true">
-          <svg class="cachet" viewBox="0 0 190 90"><g fill="none" stroke="#1B2838" stroke-width="2" opacity=".55"><circle cx="45" cy="45" r="40"/><circle cx="45" cy="45" r="28"/><path d="M85 28q13-10 26 0t26 0 26 0 26 0M88 45q13-10 26 0t26 0 26 0 24 0M85 62q13-10 26 0t26 0 26 0 26 0"/></g></svg>
+          <svg class="cachet" viewBox="0 0 190 90"><g fill="none" stroke="currentColor" stroke-width="2" opacity=".55"><circle cx="45" cy="45" r="40"/><circle cx="45" cy="45" r="28"/><path d="M85 28q13-10 26 0t26 0 26 0 26 0M88 45q13-10 26 0t26 0 26 0 24 0M85 62q13-10 26 0t26 0 26 0 26 0"/></g></svg>
           <div class="timbre"><svg><use href="#avion"/></svg>Portfolio</div>
         </div>
         <dl class="adresses">
